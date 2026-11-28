@@ -1,0 +1,431 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>PetVille Animal Center · Dr. Cristiano Terhaag</title>
+  <meta name="description" content="Clínica veterinária, banho e tosa. Consultas, vacinas, exames e cuidado sênior com o Dr. Cristiano Terhaag.">
+  <link rel="icon" href="img/logo.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght,SOFT@9..144,500..800,100&family=Figtree:wght@400;500;600;700&family=Caveat:wght@600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <script>document.documentElement.classList.add("js")</script>
+</head>
+<body>
+
+<!-- ===== Sprite de ícones e filtro "traço à mão" ===== -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <filter id="rough">
+      <feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="2" seed="3" result="n"/>
+      <feDisplacementMap in="SourceGraphic" in2="n" scale="2.2"/>
+    </filter>
+  </defs>
+  <symbol id="i-steto" viewBox="0 0 24 24"><path d="M5 3v5a4 4 0 0 0 8 0V3"/><path d="M9 12v3a5 5 0 0 0 10 0v-2.5"/><circle cx="19" cy="10.5" r="2"/><path d="M4 3h2M12 3h2"/></symbol>
+  <symbol id="i-vacina" viewBox="0 0 24 24"><path d="M18 2l4 4M20 4l-3.5 3.5M15 5l4 4M17 7l-9 9H5v-3l9-9M5 19l-3 3M10 10l2 2M7.5 12.5l2 2"/></symbol>
+  <symbol id="i-micro" viewBox="0 0 24 24"><path d="M6 18h8M3 22h18M14 22a7 7 0 1 0 0-14h-1M9 14h2M9 12a2 2 0 0 1-2-2V6h6v4a2 2 0 0 1-2 2ZM12 6V3a1 1 0 0 0-1-1H9a1 1 0 0 0-1 1v3"/></symbol>
+  <symbol id="i-coracao" viewBox="0 0 24 24"><path d="M19 14c1.5-1.5 3-3.2 3-5.5A5.5 5.5 0 0 0 16.5 3C14.7 3 13.5 3.5 12 5c-1.5-1.5-2.7-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4 3 5.5l7 7Z"/><path d="M3.5 12H9l1-2 2 4.5 2-6.5 1.5 4h5"/></symbol>
+  <symbol id="i-curativo" viewBox="0 0 24 24"><path d="M18.4 3.4l2.2 2.2a2 2 0 0 1 0 2.8L8.4 20.6a2 2 0 0 1-2.8 0l-2.2-2.2a2 2 0 0 1 0-2.8L15.6 3.4a2 2 0 0 1 2.8 0Z"/><path d="M10.5 10.5h.01M13.5 13.5h.01M10.5 13.5h.01M13.5 10.5h.01"/></symbol>
+  <symbol id="i-chip" viewBox="0 0 24 24"><rect x="6" y="6" width="12" height="12" rx="2"/><rect x="9.5" y="9.5" width="5" height="5" rx="1"/><path d="M9 2v4M15 2v4M9 18v4M15 18v4M2 9h4M2 15h4M18 9h4M18 15h4"/></symbol>
+  <symbol id="i-tesoura" viewBox="0 0 24 24"><circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M20 4 8.1 15.9M14.5 14.5 20 20M8.1 8.1 12 12"/></symbol>
+  <symbol id="i-gota" viewBox="0 0 24 24"><path d="M12 22a7 7 0 0 0 7-7c0-2-1-3.9-3-5.5S12.5 5.5 12 3c-.5 2.5-2 4.9-4 6.5S5 13 5 15a7 7 0 0 0 7 7Z"/><path d="M9 15.5a3 3 0 0 0 3 3"/></symbol>
+  <symbol id="i-relogio" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/><path d="M12 7v5l3 2"/></symbol>
+  <symbol id="i-pin" viewBox="0 0 24 24"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></symbol>
+  <symbol id="i-fone" viewBox="0 0 24 24"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2Z"/></symbol>
+  <symbol id="i-insta" viewBox="0 0 24 24"><rect x="2.5" y="2.5" width="19" height="19" rx="5"/><circle cx="12" cy="12" r="4"/><path d="M17.5 6.5h.01"/></symbol>
+  <symbol id="i-seta" viewBox="0 0 24 24"><path d="M4 12h15M13 6l6 6-6 6"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="M4 12.5l5 5L20 6.5"/></symbol>
+  <symbol id="i-zap" viewBox="0 0 24 24"><path d="M3.5 20.5l1.3-4.2A8.6 8.6 0 1 1 8 19.4Z"/><path d="M9 8.5c0 3.5 3 6.5 6.5 6.5l1-1.6-2-1-1 1c-1-.5-2-1.5-2.5-2.5l1-1-1-2Z"/></symbol>
+  <symbol id="i-pata" viewBox="0 0 24 24"><ellipse cx="12" cy="16" rx="4.6" ry="4" fill="currentColor" stroke="none"/><ellipse cx="5" cy="10.5" rx="2" ry="2.6" fill="currentColor" stroke="none" transform="rotate(-18 5 10.5)"/><ellipse cx="9.2" cy="6" rx="2" ry="2.7" fill="currentColor" stroke="none" transform="rotate(-6 9.2 6)"/><ellipse cx="14.8" cy="6" rx="2" ry="2.7" fill="currentColor" stroke="none" transform="rotate(6 14.8 6)"/><ellipse cx="19" cy="10.5" rx="2" ry="2.6" fill="currentColor" stroke="none" transform="rotate(18 19 10.5)"/></symbol>
+</svg>
+
+<a class="skip" href="#conteudo">Pular para o conteúdo</a>
+
+<!-- ===== Topo ===== -->
+<header class="topo" id="topo">
+  <div class="topo__inner">
+    <a href="#inicio" class="marca" aria-label="PetVille Animal Center, início">
+      <span class="marca__emblema"><img src="img/logo.png" alt="" width="751" height="619"></span>
+      <span class="marca__txt"><b>PetVille</b><small>Animal Center</small></span>
+    </a>
+    <nav class="nav" id="nav" aria-label="Principal">
+      <a href="#clinica">Clínica</a>
+      <a href="#fases">Filhotes &amp; Sêniors</a>
+      <a href="#banho">Banho &amp; Tosa</a>
+      <a href="#sobre">Sobre</a>
+      <a href="#contato">Contato</a>
+      <a href="#contato" class="btn btn--sm btn--laranja nav__cta">Agendar</a>
+    </nav>
+    <button class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="nav" aria-label="Abrir menu">
+      <span></span><span></span>
+    </button>
+  </div>
+</header>
+
+<main id="conteudo">
+
+<!-- ===== Hero ===== -->
+<section class="hero" id="inicio">
+  <div class="hero__inner">
+    <div class="hero__texto">
+      <p class="etiqueta revela">Clínica veterinária · Banho &amp; Tosa</p>
+      <h1 class="revela">Cuidado de verdade, do <span class="sublinha">focinho<svg viewBox="0 0 220 18" preserveAspectRatio="none" aria-hidden="true"><path class="traco" d="M3 12 C 40 4, 70 16, 110 9 S 180 4, 217 10"/></svg></span> ao rabinho.</h1>
+      <p class="hero__lead revela">Consultas, vacinas e exames com o <strong>Dr. Cristiano Terhaag</strong>, e um banho &amp; tosa feito com calma. Pet tranquilo é pet saudável.</p>
+      <div class="hero__acoes revela">
+        <a href="#contato" class="btn btn--laranja">Agendar consulta <svg class="ic"><use href="#i-seta"/></svg></a>
+        <a href="#banho" class="btn btn--claro">Ver banho &amp; tosa</a>
+      </div>
+      <ul class="hero__selos revela">
+        <li><svg class="ic"><use href="#i-steto"/></svg> Atendimento clínico</li>
+        <li><svg class="ic"><use href="#i-coracao"/></svg> Cuidado sênior</li>
+        <li><svg class="ic"><use href="#i-gota"/></svg> Banho sem estresse</li>
+      </ul>
+    </div>
+
+    <div class="hero__arte" aria-hidden="false">
+      <!-- casinha, como na logo -->
+      <figure class="casinha revela">
+        <svg class="casinha__telhado" viewBox="0 0 320 90" aria-hidden="true"><path class="traco" d="M14 82 L160 10 L306 82"/></svg>
+        <div class="casinha__foto">
+          <img src="img/img2.webp" alt="Filhote de golden retriever deitado sobre papel picado, olhando para a câmera" width="640" height="480">
+        </div>
+        <figcaption class="bilhete bilhete--azul">o caçula da casa</figcaption>
+      </figure>
+
+      <figure class="redondo revela">
+        <span class="redondo__foto"><img src="img/senior.webp" alt="Cachorrinha idosa preta e caramelo, de casaquinho vermelho e oncinha, deitada num cobertor marrom" width="768" height="1024"></span>
+        <figcaption class="bilhete bilhete--laranja">e a veterana ♥</figcaption>
+      </figure>
+
+      <div class="selo-giro" aria-hidden="true">
+        <svg viewBox="0 0 120 120">
+          <defs><path id="circ" d="M60 60 m-44 0 a44 44 0 1 1 88 0 a44 44 0 1 1 -88 0"/></defs>
+          <text textLength="272" lengthAdjust="spacing"><textPath href="#circ" textLength="272" lengthAdjust="spacing">feito com carinho · feito com carinho ·</textPath></text>
+        </svg>
+        <svg class="selo-giro__pata ic"><use href="#i-pata"/></svg>
+      </div>
+
+      <svg class="doodle doodle--brilho" viewBox="0 0 60 60" aria-hidden="true"><path class="traco" d="M10 22 L4 14 M22 12 L20 2 M34 16 L42 8"/></svg>
+      <svg class="doodle doodle--pata1 ic" aria-hidden="true"><use href="#i-pata"/></svg>
+      <svg class="doodle doodle--pata2 ic" aria-hidden="true"><use href="#i-pata"/></svg>
+    </div>
+  </div>
+</section>
+
+<!-- ===== Faixa ===== -->
+<div class="faixa" aria-hidden="true">
+  <div class="faixa__trilho">
+    <span>consultas</span><svg class="ic"><use href="#i-pata"/></svg>
+    <span>vacinas</span><svg class="ic"><use href="#i-pata"/></svg>
+    <span>exames</span><svg class="ic"><use href="#i-pata"/></svg>
+    <span>banho</span><svg class="ic"><use href="#i-pata"/></svg>
+    <span>tosa</span><svg class="ic"><use href="#i-pata"/></svg>
+    <span>check-up sênior</span><svg class="ic"><use href="#i-pata"/></svg>
+    <span>consultas</span><svg class="ic"><use href="#i-pata"/></svg>
+    <span>vacinas</span><svg class="ic"><use href="#i-pata"/></svg>
+    <span>exames</span><svg class="ic"><use href="#i-pata"/></svg>
+    <span>banho</span><svg class="ic"><use href="#i-pata"/></svg>
+    <span>tosa</span><svg class="ic"><use href="#i-pata"/></svg>
+    <span>check-up sênior</span><svg class="ic"><use href="#i-pata"/></svg>
+  </div>
+</div>
+
+<!-- ===== Clínica ===== -->
+<section class="secao" id="clinica">
+  <div class="container">
+    <div class="cabeca">
+      <p class="etiqueta revela">A clínica</p>
+      <h2 class="revela">O coração da PetVille é o <em>consultório</em>.</h2>
+      <p class="cabeca__lead revela">O Dr. Cristiano atende com tempo para ouvir você e examinar com calma. Da primeira consulta ao acompanhamento de longo prazo, cada pet tem uma história, e ela fica registrada aqui.</p>
+    </div>
+
+    <div class="servicos">
+      <article class="card card--pessego revela">
+        <svg class="card__ic"><use href="#i-steto"/></svg>
+        <h3>Consultas</h3>
+        <p>Clínica geral para cães e gatos, com exame físico completo e orientação clara para casa.</p>
+      </article>
+      <article class="card card--ceu revela">
+        <svg class="card__ic"><use href="#i-vacina"/></svg>
+        <h3>Vacinação</h3>
+        <p>Protocolo vacinal de filhotes e reforços anuais, com carteirinha sempre atualizada.</p>
+      </article>
+      <article class="card card--menta revela">
+        <svg class="card__ic"><use href="#i-micro"/></svg>
+        <h3>Exames</h3>
+        <p>Coleta de sangue, exames laboratoriais e encaminhamento para imagem quando necessário.</p>
+      </article>
+      <article class="card card--lilas revela">
+        <svg class="card__ic"><use href="#i-coracao"/></svg>
+        <h3>Check-up sênior</h3>
+        <p>Acompanhamento de pets idosos: dor, articulações, coração, rins e qualidade de vida.</p>
+      </article>
+      <article class="card card--manteiga revela">
+        <svg class="card__ic"><use href="#i-curativo"/></svg>
+        <h3>Curativos e retornos</h3>
+        <p>Tratamento de feridas, aplicação de medicação e retornos para acompanhar a evolução.</p>
+      </article>
+      <article class="card card--rosa revela">
+        <svg class="card__ic"><use href="#i-chip"/></svg>
+        <h3>Vermifugação e prevenção</h3>
+        <p>Controle de pulgas, carrapatos e vermes com o produto certo para o peso e a idade.</p>
+      </article>
+    </div>
+
+    <div class="clinica__cta revela">
+      <p>Não sabe se é caso de consulta? <strong>Manda uma mensagem</strong> que a gente orienta.</p>
+      <a href="#contato" class="btn btn--azul">Falar com a clínica <svg class="ic"><use href="#i-seta"/></svg></a>
+    </div>
+  </div>
+</section>
+
+<!-- ===== Fases da vida ===== -->
+<section class="fases" id="fases">
+  <div class="fase fase--filhote">
+    <div class="fase__foto revela">
+      <img src="img/img2.webp" alt="Filhote de golden retriever com um brinquedo de pelúcia" loading="lazy" width="640" height="480">
+      <span class="bilhete bilhete--azul">primeiras vacinas!</span>
+    </div>
+    <div class="fase__texto">
+      <p class="etiqueta etiqueta--escura revela">Do primeiro mês…</p>
+      <h2 class="revela">Filhote chegou? Começa por aqui.</h2>
+      <ul class="lista revela">
+        <li><svg class="ic"><use href="#i-check"/></svg> Primeira consulta e avaliação geral</li>
+        <li><svg class="ic"><use href="#i-check"/></svg> Calendário de vacinas e vermífugo</li>
+        <li><svg class="ic"><use href="#i-check"/></svg> Orientação de alimentação e rotina</li>
+        <li><svg class="ic"><use href="#i-check"/></svg> Primeiro banho, sem sustos</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="fase fase--senior">
+    <div class="fase__texto">
+      <p class="etiqueta etiqueta--clara revela">…até a melhor idade</p>
+      <h2 class="revela">Pet idoso merece um cuidado ainda mais atento.</h2>
+      <ul class="lista revela">
+        <li><svg class="ic"><use href="#i-check"/></svg> Check-up periódico com exames</li>
+        <li><svg class="ic"><use href="#i-check"/></svg> Controle de dor e mobilidade</li>
+        <li><svg class="ic"><use href="#i-check"/></svg> Ajuste de dieta e medicação</li>
+        <li><svg class="ic"><use href="#i-check"/></svg> Banho adaptado, no ritmo dele</li>
+      </ul>
+    </div>
+    <div class="fase__foto fase__foto--alta revela">
+      <img src="img/senior.webp" alt="Cachorrinha idosa descansando de casaquinho sobre um cobertor" loading="lazy" width="768" height="1024">
+      <span class="bilhete bilhete--laranja">casaquinho e cobertor ✓</span>
+    </div>
+  </div>
+</section>
+
+<!-- ===== Banho & Tosa ===== -->
+<section class="secao banho" id="banho">
+  <div class="container">
+    <div class="cabeca cabeca--centro">
+      <p class="etiqueta revela">Banho &amp; Tosa</p>
+      <h2 class="revela">Monte o banho do seu pet.</h2>
+      <p class="cabeca__lead revela">Escolha o porte, o serviço e os extras. A gente manda tudo prontinho para o WhatsApp da clínica.</p>
+    </div>
+
+    <form class="montador revela" id="montador" onsubmit="return false">
+      <fieldset class="passo">
+        <legend><span class="num">1</span> Porte</legend>
+        <div class="chips" role="radiogroup">
+          <label class="chip"><input type="radio" name="porte" value="Pequeno" checked><span><b>Pequeno</b><small>até 10 kg</small></span></label>
+          <label class="chip"><input type="radio" name="porte" value="Médio"><span><b>Médio</b><small>10 a 25 kg</small></span></label>
+          <label class="chip"><input type="radio" name="porte" value="Grande"><span><b>Grande</b><small>acima de 25 kg</small></span></label>
+        </div>
+      </fieldset>
+
+      <fieldset class="passo">
+        <legend><span class="num">2</span> Serviço</legend>
+        <div class="opcoes">
+          <label class="opcao opcao--ceu"><input type="radio" name="servico" value="Banho" checked>
+            <span><svg class="ic"><use href="#i-gota"/></svg><b>Banho</b><small>Shampoo adequado à pele, secagem, escovação, limpeza de ouvidos e corte de unhas.</small></span></label>
+          <label class="opcao opcao--menta"><input type="radio" name="servico" value="Banho + tosa higiênica">
+            <span><svg class="ic"><use href="#i-tesoura"/></svg><b>Banho + tosa higiênica</b><small>Tudo do banho, mais aparo de patinhas, barriga e região íntima.</small></span></label>
+          <label class="opcao opcao--pessego"><input type="radio" name="servico" value="Banho + tosa completa">
+            <span><svg class="ic"><use href="#i-tesoura"/></svg><b>Banho + tosa completa</b><small>Tosa na máquina ou na tesoura, no estilo que você preferir.</small></span></label>
+        </div>
+      </fieldset>
+
+      <fieldset class="passo">
+        <legend><span class="num">3</span> Extras <small>(opcional)</small></legend>
+        <div class="extras">
+          <label class="extra"><input type="checkbox" name="extra" value="Hidratação"><span>Hidratação</span></label>
+          <label class="extra"><input type="checkbox" name="extra" value="Escovação de dentes"><span>Escovação de dentes</span></label>
+          <label class="extra"><input type="checkbox" name="extra" value="Desembolo"><span>Desembolo</span></label>
+          <label class="extra"><input type="checkbox" name="extra" value="Laço ou gravatinha"><span>Laço ou gravatinha</span></label>
+          <label class="extra"><input type="checkbox" name="extra" value="Táxi dog"><span>Táxi dog</span></label>
+        </div>
+      </fieldset>
+
+      <aside class="resumo" aria-live="polite">
+        <p class="resumo__titulo">Seu pedido</p>
+        <p class="resumo__txt" id="resumoTxt">Banho · porte pequeno</p>
+        <label class="campo campo--linha"><span>Nome do pet</span><input type="text" id="petNome" placeholder="ex.: Paçoca" autocomplete="off"></label>
+        <button type="button" class="btn btn--laranja btn--largo" id="enviarBanho"><svg class="ic"><use href="#i-zap"/></svg> Pedir pelo WhatsApp</button>
+        <p class="resumo__nota">Valores e horários são confirmados na conversa.</p>
+      </aside>
+    </form>
+  </div>
+</section>
+
+<!-- ===== Como funciona ===== -->
+<section class="secao passos-sec">
+  <div class="container">
+    <div class="cabeca cabeca--centro">
+      <p class="etiqueta revela">Simples assim</p>
+      <h2 class="revela">Como funciona</h2>
+    </div>
+    <ol class="passos">
+      <li class="revela">
+        <span class="passos__n">1</span>
+        <h3>Você chama</h3>
+        <p>Pelo WhatsApp, telefone ou aqui pelo site. Conta o que o pet precisa.</p>
+      </li>
+      <li class="revela">
+        <span class="passos__n">2</span>
+        <h3>A gente agenda</h3>
+        <p>Combinamos o melhor horário para evitar espera e deixar o pet mais tranquilo.</p>
+      </li>
+      <li class="revela">
+        <span class="passos__n">3</span>
+        <h3>Volta feliz pra casa</h3>
+        <p>Com orientações por escrito e a gente sempre disponível para tirar dúvidas.</p>
+      </li>
+    </ol>
+  </div>
+</section>
+
+<!-- ===== Sobre ===== -->
+<section class="sobre" id="sobre">
+  <div class="container sobre__inner">
+    <div class="sobre__logo revela">
+      <img src="img/img1.webp" alt="Logo da PetVille Animal Center, Dr. Cristiano Terhaag" loading="lazy" width="751" height="619">
+    </div>
+    <div class="sobre__texto">
+      <p class="etiqueta etiqueta--clara revela">Quem cuida</p>
+      <h2 class="revela">Dr. Cristiano Terhaag</h2>
+      <p class="revela">Médico-veterinário e fundador da PetVille. A ideia sempre foi simples: um lugar de bairro onde o tutor é recebido pelo nome, o pet não é só mais um na fila e a consulta termina com todas as dúvidas respondidas.</p>
+      <p class="revela">Na clínica, o foco é o atendimento clínico. No banho &amp; tosa, o mesmo cuidado: se algo diferente aparece na pele ou no comportamento, o veterinário está logo ali.</p>
+      <ul class="sobre__valores revela">
+        <li><span>Escuta</span> antes do diagnóstico</li>
+        <li><span>Calma</span> no manejo</li>
+        <li><span>Clareza</span> nas orientações</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ===== FAQ ===== -->
+<section class="secao" id="duvidas">
+  <div class="container faq-wrap">
+    <div class="cabeca">
+      <p class="etiqueta revela">Dúvidas frequentes</p>
+      <h2 class="revela">Perguntas que a gente ouve muito</h2>
+      <svg class="cachorro-espia" viewBox="0 0 200 120" aria-hidden="true">
+        <g class="traco-g">
+          <path class="orelha orelha--e" d="M72 56 C56 48 44 70 52 92 C60 84 66 74 74 66"/>
+          <path class="orelha orelha--d" d="M128 56 C144 48 156 70 148 92 C140 84 134 74 126 66"/>
+          <path d="M62 112 C58 72 74 42 100 42 C126 42 142 72 138 112"/>
+          <path d="M92 96 q8 7 16 0 M100 88 v8"/>
+          <path d="M46 112 q9 -16 20 0 M134 112 q9 -16 20 0 M52 106 v5 M58 105 v6 M140 106 v5 M146 105 v6"/>
+          <path d="M4 112 H196"/>
+        </g>
+        <circle class="olho" cx="88" cy="72" r="3.6"/><circle class="olho" cx="112" cy="72" r="3.6"/>
+        <path class="nariz" d="M94 83 q6 6 12 0 q-6 -4 -12 0z"/>
+      </svg>
+    </div>
+    <div class="faq">
+      <details class="revela">
+        <summary>Precisa agendar ou posso ir direto?</summary>
+        <p>Preferimos com agendamento para o pet não ficar esperando, mas encaixes acontecem. Chama no WhatsApp antes que a gente vê o melhor horário.</p>
+      </details>
+      <details class="revela">
+        <summary>Vocês atendem gatos?</summary>
+        <p>Sim! Atendemos cães e gatos na clínica. Para gatos, pedimos que venham sempre na caixinha de transporte.</p>
+      </details>
+      <details class="revela">
+        <summary>Meu pet é idoso / ansioso. O banho é seguro?</summary>
+        <p>É. O banho é feito com calma, com pausas quando precisa, e o veterinário está por perto. Se for o caso, a gente sugere uma avaliação antes.</p>
+      </details>
+      <details class="revela">
+        <summary>Quais formas de pagamento vocês aceitam?</summary>
+        <p>Pix, dinheiro e cartões de débito e crédito.</p>
+      </details>
+      <details class="revela">
+        <summary>Atendem emergências?</summary>
+        <p>Dentro do horário de funcionamento, sim: avise pelo telefone que estamos a caminho. Fora do horário, ligue antes para receber orientação.</p>
+      </details>
+    </div>
+  </div>
+</section>
+
+<!-- ===== Contato ===== -->
+<section class="contato" id="contato">
+  <div class="container contato__inner">
+    <div class="contato__info">
+      <p class="etiqueta etiqueta--escura revela">Contato</p>
+      <h2 class="revela">Vamos marcar?</h2>
+      <ul class="infos revela">
+        <li><svg class="ic"><use href="#i-pin"/></svg><div><b>Endereço</b><span data-editar> Av. Garibaldi, 1500 - Sala 3 (Vila A / Lancaster), Foz do Iguaçu</span></div></li>
+        <li><svg class="ic"><use href="#i-relogio"/></svg><div><b>Horário</b><span data-editar>Seg a sex 8h–18h · Sáb 8h–12h</span></div></li>
+        <li><svg class="ic"><use href="#i-fone"/></svg><div><b>Telefone / WhatsApp</b><span data-editar>• (45) 3025-5141</span></div></li>
+        <li><svg class="ic"><use href="#i-insta"/></svg><div><b>Instagram</b><span data-editar>@petvillefoz</span></div></li>
+      </ul>
+      <div class="mapa revela">
+        <!-- Troque pelo iframe do Google Maps com o endereço da clínica -->
+        <svg viewBox="0 0 400 200" aria-hidden="true">
+          <path class="rua" d="M0 140 C 80 120, 160 160, 240 130 S 360 90, 400 110"/>
+          <path class="rua" d="M120 0 C 130 60, 110 120, 140 200"/>
+          <path class="rua rua--fina" d="M260 0 C 250 50, 280 90, 270 200"/>
+        </svg>
+        <span class="mapa__pin"><svg class="ic"><use href="#i-pata"/></svg></span>
+        <span class="mapa__rotulo">PetVille</span>
+      </div>
+    </div>
+
+    <form class="formulario revela" id="formContato" novalidate>
+      <h3>Mande uma mensagem</h3>
+      <p class="formulario__sub">Preencha e a conversa abre no WhatsApp, já com tudo escrito.</p>
+      <label class="campo"><span>Seu nome</span><input type="text" name="tutor" required autocomplete="name"></label>
+      <div class="campo-duplo">
+        <label class="campo"><span>Nome do pet</span><input type="text" name="pet" required></label>
+        <label class="campo"><span>Espécie</span>
+          <select name="especie"><option>Cachorro</option><option>Gato</option><option>Outro</option></select>
+        </label>
+      </div>
+      <label class="campo"><span>O que você precisa?</span>
+        <select name="motivo">
+          <option>Consulta</option><option>Vacina</option><option>Exames</option><option>Check-up sênior</option><option>Banho &amp; tosa</option><option>Outro assunto</option>
+        </select>
+      </label>
+      <label class="campo"><span>Conta um pouquinho <small>(opcional)</small></span><textarea name="msg" rows="3"></textarea></label>
+      <button class="btn btn--azul btn--largo" type="submit"><svg class="ic"><use href="#i-zap"/></svg> Enviar pelo WhatsApp</button>
+      <p class="formulario__erro" id="formErro" role="alert"></p>
+    </form>
+  </div>
+</section>
+
+</main>
+
+<footer class="rodape">
+  <div class="container rodape__inner">
+    <div class="rodape__marca">
+      <img src="img/logo.png" alt="" width="64" height="64" loading="lazy">
+      <p><b>PetVille Animal Center</b><br>Clínica veterinária · Banho &amp; Tosa<br>Dr. Cristiano Terhaag</p>
+    </div>
+    <nav class="rodape__nav" aria-label="Rodapé">
+      <a href="#clinica">Clínica</a><a href="#banho">Banho &amp; Tosa</a><a href="#sobre">Sobre</a><a href="#duvidas">Dúvidas</a><a href="#contato">Contato</a>
+    </nav>
+    <p class="rodape__copy">© <span id="ano">2026</span> PetVille Animal Center</p>
+  </div>
+</footer>
+
+<a class="zap-flutuante" id="zapFlutuante" href="#" aria-label="Conversar no WhatsApp">
+  <svg class="ic"><use href="#i-zap"/></svg><span>Fale com a gente</span>
+</a>
+
+<script src="script.js"></script>
+</body>
+</html>
